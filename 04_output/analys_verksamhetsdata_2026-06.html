@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verksamhetsanalys — Nordvind Digital AB</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1D3557;
+    --teal: #2A9D8F;
+    --gray: #F5F7FA;
+    --dark: #4A5568;
+    --sand: #E9C46A;
+    --red:  #E76F51;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--gray); color: var(--dark); }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 28px 40px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  header h1 { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; }
+  header .meta { font-size: 13px; opacity: .6; margin-top: 4px; }
+  header .badge {
+    background: var(--teal);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: .06em;
+  }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    margin-top: 36px;
+  }
+
+  /* KPI CARDS */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .kpi-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 18px 20px;
+    border-top: 3px solid var(--teal);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .kpi-label { font-size: 11px; color: var(--dark); opacity: .7; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi-value { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+  .kpi-trend { font-size: 12px; margin-top: 6px; }
+  .kpi-trend.up   { color: var(--teal); }
+  .kpi-trend.down { color: var(--red); }
+  .kpi-trend.warn { color: var(--sand); }
+
+  /* INSIGHT CARDS */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .insight-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 16px 18px;
+    border-left: 4px solid var(--teal);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .insight-card.warn  { border-left-color: var(--sand); }
+  .insight-card.alert { border-left-color: var(--red); }
+  .insight-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .insight-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .insight-badge {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px;
+    white-space: nowrap; margin-left: 8px; flex-shrink: 0;
+  }
+  .badge-good  { background: #d4f5f1; color: var(--teal); }
+  .badge-warn  { background: #fdf3d6; color: #b8860b; }
+  .badge-alert { background: #fde8e3; color: var(--red); }
+  .insight-text { font-size: 13px; line-height: 1.65; color: var(--dark); }
+
+  /* CHARTS */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .chart-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .chart-card.wide { grid-column: 1 / -1; }
+  .chart-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--navy); margin-bottom: 16px;
+  }
+  .chart-container { position: relative; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    background: var(--white); border-radius: 8px;
+    overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    font-size: 13px;
+  }
+  th {
+    background: var(--navy); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 11px; letter-spacing: .05em;
+    padding: 12px 14px; text-align: left; white-space: nowrap;
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid #edf0f4; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7fafc; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.pos { color: var(--teal); font-weight: 600; }
+  td.neg { color: var(--red); font-weight: 600; }
+  td.warn { color: #b8860b; font-weight: 600; }
+
+  @media (max-width: 700px) {
+    .charts-grid { grid-template-columns: 1fr; }
+    .chart-card.wide { grid-column: auto; }
+    header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Verksamhetsanalys — Nordvind Digital AB</h1>
+    <div class="meta">Källa: verksamhetsdata.csv &nbsp;·&nbsp; Period: januari–juni 2026 &nbsp;·&nbsp; Genererad: 3 juni 2026</div>
+  </div>
+  <div class="badge">6 MÅNADERS ÖVERSIKT</div>
+</header>
+
+<main>
+
+  <!-- KPI -->
+  <div class="section-title">Nyckeltal — juni 2026</div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Intäkter juni</div>
+      <div class="kpi-value">821 000 kr</div>
+      <div class="kpi-trend up">↑ +42% sedan januari</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Resultat juni</div>
+      <div class="kpi-value">169 000 kr</div>
+      <div class="kpi-trend up">↑ 20,6% marginal</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Aktiva kunder</div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-trend up">↑ +4 sedan januari</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Abonnemang</div>
+      <div class="kpi-value">382 000 kr</div>
+      <div class="kpi-trend up">↑ +22% sedan januari</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Debiteringsgrad</div>
+      <div class="kpi-value">67%</div>
+      <div class="kpi-trend down">↓ −9 pp sedan mars</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">AI-uppdrag</div>
+      <div class="kpi-value">6</div>
+      <div class="kpi-trend up">↑ från 2 i januari</div>
+    </div>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div class="section-title">Insikter</div>
+  <div class="insights-grid">
+
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-title">AI och automation är vår snabbast växande tjänst</div>
+        <span class="insight-badge badge-good">✓ Bra</span>
+      </div>
+      <div class="insight-text">Antalet AI- och automationsprojekt har tredubblats under halvåret, från 2 till 6. Det är den enda tjänstekategori som växer varje enskild månad. Marknadsföringen bör prioritera detta erbjudande inför hösten.</div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-title">Abonnemangsinkomsterna stiger stadigt — bra tecken</div>
+        <span class="insight-badge badge-good">✓ Bra</span>
+      </div>
+      <div class="insight-text">Återkommande intäkter från löpande kundavtal har ökat varje månad och uppgår nu till 382 000 kr — 47% av totala intäkter. En hög andel abonnemang ger stabilitet och förutsägbarhet i kassan.</div>
+    </div>
+
+    <div class="insight-card warn">
+      <div class="insight-header">
+        <div class="insight-title">Debiteringsgraden sjunker trots fler kunder</div>
+        <span class="insight-badge badge-warn">⚠ Obs</span>
+      </div>
+      <div class="insight-text">Efter att ha nått 76% i mars har debiteringsgraden fallit nio procentenheter till 67% i juni. Det tyder på att teamet lägger allt mer tid på intern koordination, offerering eller icke-fakturerbart arbete. Om trenden fortsätter äter det upp marginalerna trots ökad omsättning.</div>
+    </div>
+
+    <div class="insight-card warn">
+      <div class="insight-header">
+        <div class="insight-title">Nyrekryteringen i april syns i resultatet</div>
+        <span class="insight-badge badge-warn">⚠ Obs</span>
+      </div>
+      <div class="insight-text">Personalkostnaderna hoppade med 43 000 kr/mån från april. Omsättningen har ökat, men marginalen i april och maj (17–25%) är lägre än vad kostnadsökningen motiverar. Det tar normalt 2–3 månader innan en ny medarbetare är fullt fakturerbar.</div>
+    </div>
+
+    <div class="insight-card">
+      <div class="insight-header">
+        <div class="insight-title">Omsättningstillväxten är stark — +42% på sex månader</div>
+        <span class="insight-badge badge-good">✓ Bra</span>
+      </div>
+      <div class="insight-text">Totala intäkter har ökat från 578 000 kr i januari till 821 000 kr i juni. Det är en tillväxttakt på drygt 7% per månad. Januari var det enda månaden med negativt resultat, och sedan dess har bolaget gått med vinst varje månad.</div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS -->
+  <div class="section-title">Visualiseringar</div>
+  <div class="charts-grid">
+
+    <div class="chart-card wide">
+      <div class="chart-title">Intäkter och resultat per månad (SEK)</div>
+      <div class="chart-container" style="height:260px;">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Debiteringsgrad och AI-uppdrag</div>
+      <div class="chart-container" style="height:230px;">
+        <canvas id="billingChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Abonnemang vs. projektintäkter (SEK)</div>
+      <div class="chart-container" style="height:230px;">
+        <canvas id="splitChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card wide">
+      <div class="chart-title">Kostnadsstruktur per månad (SEK)</div>
+      <div class="chart-container" style="height:220px;">
+        <canvas id="costChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="section-title">Fullständig data</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Månad</th>
+          <th>Intäkter</th>
+          <th>Abonnemang</th>
+          <th>Projekt</th>
+          <th>Personal</th>
+          <th>Övrigt</th>
+          <th>Resultat</th>
+          <th>Kunder</th>
+          <th>Projekt tot.</th>
+          <th>Debiteringsgrad</th>
+          <th>AI-uppdrag</th>
+          <th>NPS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Jan 2026</td>
+          <td class="num">578 000</td><td class="num">312 000</td><td class="num">266 000</td>
+          <td class="num">491 000</td><td class="num">94 000</td>
+          <td class="num neg">−7 000</td>
+          <td class="num">14</td><td class="num">11</td>
+          <td class="num warn">72%</td><td class="num">2</td><td class="num">34</td>
+        </tr>
+        <tr>
+          <td>Feb 2026</td>
+          <td class="num">641 000</td><td class="num">318 000</td><td class="num">323 000</td>
+          <td class="num">491 000</td><td class="num">89 000</td>
+          <td class="num pos">+61 000</td>
+          <td class="num">15</td><td class="num">13</td>
+          <td class="num">74%</td><td class="num">3</td><td class="num">38</td>
+        </tr>
+        <tr>
+          <td>Mar 2026</td>
+          <td class="num">724 000</td><td class="num">334 000</td><td class="num">390 000</td>
+          <td class="num">491 000</td><td class="num">97 000</td>
+          <td class="num pos">+136 000</td>
+          <td class="num">16</td><td class="num">15</td>
+          <td class="num pos">76%</td><td class="num">4</td><td class="num">42</td>
+        </tr>
+        <tr>
+          <td>Apr 2026</td>
+          <td class="num">779 000</td><td class="num">356 000</td><td class="num">423 000</td>
+          <td class="num">534 000</td><td class="num">108 000</td>
+          <td class="num pos">+137 000</td>
+          <td class="num">17</td><td class="num">17</td>
+          <td class="num warn">71%</td><td class="num">5</td><td class="num">41</td>
+        </tr>
+        <tr>
+          <td>Maj 2026</td>
+          <td class="num">863 000</td><td class="num">371 000</td><td class="num">492 000</td>
+          <td class="num">534 000</td><td class="num">112 000</td>
+          <td class="num pos">+217 000</td>
+          <td class="num">18</td><td class="num">19</td>
+          <td class="num warn">68%</td><td class="num">6</td><td class="num">44</td>
+        </tr>
+        <tr>
+          <td>Jun 2026</td>
+          <td class="num">821 000</td><td class="num">382 000</td><td class="num">439 000</td>
+          <td class="num">534 000</td><td class="num">118 000</td>
+          <td class="num pos">+169 000</td>
+          <td class="num">18</td><td class="num">18</td>
+          <td class="num warn">67%</td><td class="num">6</td><td class="num">40</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script>
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun'];
+const C = { navy:'#1D3557', teal:'#2A9D8F', sand:'#E9C46A', red:'#E76F51', gray:'#F5F7FA' };
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#4A5568';
+
+// 1. Revenue + Result
+new Chart(document.getElementById('revenueChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'Abonnemang',
+        data: [312000,318000,334000,356000,371000,382000],
+        backgroundColor: C.teal,
+        stack: 'rev'
+      },
+      {
+        label: 'Projektintäkter',
+        data: [266000,323000,390000,423000,492000,439000],
+        backgroundColor: '#3abfb0',
+        stack: 'rev'
+      },
+      {
+        label: 'Resultat',
+        data: [-7000,61000,136000,137000,217000,169000],
+        type: 'line',
+        borderColor: C.sand,
+        backgroundColor: 'rgba(233,196,106,.15)',
+        borderWidth: 2.5,
+        pointBackgroundColor: C.sand,
+        pointRadius: 5,
+        tension: .35,
+        yAxisID: 'y2'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { stacked: true, ticks: { callback: v => (v/1000)+'k' }, grid: { color:'#edf0f4' } },
+      y2: {
+        position: 'right',
+        ticks: { callback: v => (v/1000)+'k', color: C.sand },
+        grid: { display: false }
+      }
+    }
+  }
+});
+
+// 2. Billability + AI projects
+new Chart(document.getElementById('billingChart'), {
+  data: {
+    labels: months,
+    datasets: [
+      {
+        type: 'line',
+        label: 'Debiteringsgrad (%)',
+        data: [72,74,76,71,68,67],
+        borderColor: C.navy,
+        backgroundColor: 'rgba(29,53,87,.08)',
+        borderWidth: 2.5,
+        pointBackgroundColor: C.navy,
+        pointRadius: 5,
+        tension: .3,
+        yAxisID: 'y'
+      },
+      {
+        type: 'bar',
+        label: 'AI-uppdrag',
+        data: [2,3,4,5,6,6],
+        backgroundColor: 'rgba(42,157,143,.25)',
+        borderColor: C.teal,
+        borderWidth: 2,
+        yAxisID: 'y2'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { min: 60, max: 85, ticks: { callback: v => v+'%' }, grid: { color:'#edf0f4' } },
+      y2: { position: 'right', min: 0, max: 10, ticks: { stepSize: 1 }, grid: { display: false } }
+    }
+  }
+});
+
+// 3. Recurring vs project split
+new Chart(document.getElementById('splitChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'Abonnemang',
+        data: [312000,318000,334000,356000,371000,382000],
+        backgroundColor: C.teal,
+        stack: 's'
+      },
+      {
+        label: 'Projekt',
+        data: [266000,323000,390000,423000,492000,439000],
+        backgroundColor: C.sand,
+        stack: 's'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, ticks: { callback: v => (v/1000)+'k' }, grid: { color:'#edf0f4' } }
+    }
+  }
+});
+
+// 4. Cost structure
+new Chart(document.getElementById('costChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'Personalkostnader',
+        data: [491000,491000,491000,534000,534000,534000],
+        backgroundColor: C.navy,
+        stack: 'cost'
+      },
+      {
+        label: 'Övriga kostnader',
+        data: [94000,89000,97000,108000,112000,118000],
+        backgroundColor: '#6b8aad',
+        stack: 'cost'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, ticks: { callback: v => (v/1000)+'k' }, grid: { color:'#edf0f4' } }
+    }
+  }
+});
+</script>
+</body>
+</html>

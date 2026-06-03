@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verksamhetsdashboard — Nordvind Digital AB</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #1D3557;
+  --teal:  #2A9D8F;
+  --teal2: rgba(42,157,143,.12);
+  --gray:  #F5F7FA;
+  --dark:  #4A5568;
+  --sand:  #E9C46A;
+  --red:   #E76F51;
+  --green: #2A9D8F;
+  --white: #ffffff;
+  --border:#E2E8F0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--gray);color:var(--dark);min-height:100vh}
+
+/* NAV */
+nav{
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:56px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.nav-brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:#fff;letter-spacing:.04em}
+.nav-brand span{color:var(--teal)}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{
+  color:rgba(255,255,255,.55);font-size:13px;font-weight:500;
+  padding:6px 14px;border-radius:5px;cursor:pointer;border:none;background:none;
+  transition:all .15s;
+}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-tab.active{color:#fff;background:rgba(255,255,255,.14)}
+.nav-period{font-size:12px;color:rgba(255,255,255,.4)}
+
+/* VIEWS */
+.view{display:none;padding:28px 32px 56px;max-width:1160px;margin:0 auto}
+.view.active{display:block}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:24px}
+.page-header h2{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;color:var(--navy)}
+.page-header p{font-size:13px;color:var(--dark);opacity:.7;margin-top:4px}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--white);border-radius:8px;padding:16px 18px;border-top:3px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:default;transition:box-shadow .15s}
+.kpi:hover{box-shadow:0 3px 10px rgba(0,0,0,.09)}
+.kpi.good {border-top-color:var(--teal)}
+.kpi.warn {border-top-color:var(--sand)}
+.kpi.bad  {border-top-color:var(--red)}
+.kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--dark);opacity:.6;margin-bottom:6px}
+.kpi-val  {font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800;color:var(--navy);line-height:1}
+.kpi-sub  {font-size:11px;margin-top:6px;font-weight:500}
+.kpi-sub.up  {color:var(--teal)}
+.kpi-sub.dn  {color:var(--red)}
+.kpi-sub.neu {color:var(--dark);opacity:.55}
+
+/* GRID LAYOUTS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.span2{grid-column:span 2}
+.span3{grid-column:span 3}
+
+/* CARD */
+.card{background:var(--white);border-radius:8px;padding:22px 22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card-title{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:16px}
+.chart-wrap{position:relative}
+
+/* STATUS BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px}
+.badge.good{background:#d4f5f1;color:var(--teal)}
+.badge.warn{background:#fdf3d6;color:#b8860b}
+.badge.bad {background:#fde8e3;color:var(--red)}
+
+/* INSIGHT CARDS */
+.insight{
+  background:var(--white);border-radius:8px;padding:16px 18px;
+  border-left:4px solid var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.05);
+  margin-bottom:12px;
+}
+.insight.warn{border-left-color:var(--sand)}
+.insight.bad {border-left-color:var(--red)}
+.insight-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.insight-title{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--navy)}
+.insight-body{font-size:13px;line-height:1.7}
+
+/* RECOMMENDATIONS */
+.rec{
+  background:var(--white);border-radius:8px;padding:18px 20px;
+  box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:12px;
+  display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;
+}
+.rec-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--navy);color:#fff;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.rec-title{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.rec-body{font-size:13px;line-height:1.7}
+.rec-tag{display:inline-block;background:var(--teal2);color:var(--teal);font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:8px;margin-right:4px}
+.rec-tag.urgent{background:#fde8e3;color:var(--red)}
+.rec-tag.growth{background:#fdf3d6;color:#b8860b}
+
+/* HEALTH METERS */
+.health-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.health-item{background:var(--white);border-radius:8px;padding:16px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.health-dot{width:48px;height:48px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.health-dot.green{background:#d4f5f1}
+.health-dot.yellow{background:#fdf3d6}
+.health-dot.red{background:#fde8e3}
+.health-name{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.health-desc{font-size:11px;line-height:1.5;opacity:.7}
+
+/* SPARKLINE ROW */
+.spark-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.spark-card{background:var(--white);border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.spark-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.spark-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.spark-val{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;color:var(--navy)}
+.spark-delta{font-size:12px;font-weight:600}
+.spark-delta.up{color:var(--teal)}
+.spark-delta.dn{color:var(--red)}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;padding:11px 14px;text-align:left;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid #edf0f4;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f7fafc}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+td.pos{color:var(--teal);font-weight:600}
+td.neg{color:var(--red);font-weight:600}
+td.wrn{color:#b8860b;font-weight:600}
+
+/* PROGRESS BAR */
+.prog-wrap{margin-bottom:14px}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.prog-label span:first-child{font-weight:500}
+.prog-bar-bg{background:#edf0f4;border-radius:4px;height:8px;overflow:hidden}
+.prog-bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .kpi-strip{grid-template-columns:repeat(3,1fr)}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .span2,.span3{grid-column:auto}
+  .health-grid{grid-template-columns:repeat(2,1fr)}
+  .spark-grid{grid-template-columns:1fr 1fr}
+  .view{padding:20px 16px 40px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">NORDVIND <span>DIGITAL</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show('oversikt')">Översikt</button>
+    <button class="nav-tab" onclick="show('ekonomi')">Ekonomi</button>
+    <button class="nav-tab" onclick="show('kunder')">Kunder & Projekt</button>
+    <button class="nav-tab" onclick="show('atgarder')">Åtgärder</button>
+  </div>
+  <div class="nav-period">Jan – Jun 2026</div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     VY 1: ÖVERSIKT
+══════════════════════════════════════════ -->
+<div id="v-oversikt" class="view active">
+  <div class="page-header">
+    <h2>Halvårsöversikt</h2>
+    <p>Verksamhetsstatus per juni 2026 · baserat på verksamhetsdata.csv</p>
+  </div>
+
+  <!-- STATUS -->
+  <div class="health-grid">
+    <div class="health-item">
+      <div class="health-dot green">📈</div>
+      <div class="health-name">Tillväxt</div>
+      <div class="health-desc">+42% omsättning sedan januari. Stark riktning.</div>
+    </div>
+    <div class="health-item">
+      <div class="health-dot green">🔄</div>
+      <div class="health-name">Återkommande intäkter</div>
+      <div class="health-desc">Stiger varje månad. Nu 47% av totala intäkter.</div>
+    </div>
+    <div class="health-item">
+      <div class="health-dot yellow">⏱</div>
+      <div class="health-name">Debiteringsgrad</div>
+      <div class="health-desc">Sjunker sedan mars. Nu 67% — under målnivå.</div>
+    </div>
+    <div class="health-item">
+      <div class="health-dot yellow">📋</div>
+      <div class="health-name">Pipeline</div>
+      <div class="health-desc">Färre offerter i juni. Kan påverka Q3.</div>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-strip">
+    <div class="kpi good">
+      <div class="kpi-label">Intäkter juni</div>
+      <div class="kpi-val">821k</div>
+      <div class="kpi-sub up">↑ +42% vs jan</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Resultat juni</div>
+      <div class="kpi-val">169k</div>
+      <div class="kpi-sub up">↑ 20,6% marginal</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Abonnemang</div>
+      <div class="kpi-val">382k</div>
+      <div class="kpi-sub up">↑ 47% av intäkter</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Aktiva kunder</div>
+      <div class="kpi-val">18</div>
+      <div class="kpi-sub up">↑ +4 sedan jan</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">Debiteringsgrad</div>
+      <div class="kpi-val">67%</div>
+      <div class="kpi-sub dn">↓ var 76% i mars</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">AI-uppdrag</div>
+      <div class="kpi-val">6</div>
+      <div class="kpi-sub up">↑ från 2 i januari</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 1 -->
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card span2">
+      <div class="card-title">Intäktsutveckling — abonnemang och projekt (SEK)</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="c-overview-rev"></canvas></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Resultat per månad (SEK)</div>
+      <div class="chart-wrap" style="height:190px"><canvas id="c-overview-result"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Debiteringsgrad — trend (%)</div>
+      <div class="chart-wrap" style="height:190px"><canvas id="c-overview-bill"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     VY 2: EKONOMI
+══════════════════════════════════════════ -->
+<div id="v-ekonomi" class="view">
+  <div class="page-header">
+    <h2>Ekonomi</h2>
+    <p>Intäkter, kostnader, marginal och kassaflöde</p>
+  </div>
+
+  <div class="spark-grid">
+    <div class="spark-card">
+      <div class="spark-top">
+        <div><div class="spark-label">Totala intäkter HY1</div><div class="spark-val">4 406k</div></div>
+        <span class="badge good">✓</span>
+      </div>
+      <div style="font-size:12px;opacity:.65">Snitt 734k/mån · Bästa månad: maj (863k)</div>
+    </div>
+    <div class="spark-card">
+      <div class="spark-top">
+        <div><div class="spark-label">Totalt resultat HY1</div><div class="spark-val">713k</div></div>
+        <span class="badge good">✓</span>
+      </div>
+      <div style="font-size:12px;opacity:.65">Snitt 16,2% marginal · Bästa: maj (25,1%)</div>
+    </div>
+    <div class="spark-card">
+      <div class="spark-top">
+        <div><div class="spark-label">Personalkostnad apr–jun</div><div class="spark-val">534k</div></div>
+        <span class="badge warn">⚠</span>
+      </div>
+      <div style="font-size:12px;opacity:.65">+43k/mån vs jan–mar efter nyrekrytering</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-title">Kostnadsstruktur per månad (SEK)</div>
+      <div class="chart-wrap" style="height:210px"><canvas id="c-eco-cost"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Rörelsemarginal per månad (%)</div>
+      <div class="chart-wrap" style="height:210px"><canvas id="c-eco-margin"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title">Intäktsfördelning — abonnemang vs. projekt</div>
+    <div class="chart-wrap" style="height:200px"><canvas id="c-eco-split"></canvas></div>
+  </div>
+
+  <!-- Intäktstyper progress -->
+  <div class="card">
+    <div class="card-title">Intäktsandel per tjänstetyp — juni 2026</div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>SEO (6 uppdrag)</span><span style="color:var(--teal);font-weight:600">~33%</span></div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:33%;background:var(--teal)"></div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>Google Ads (5 uppdrag)</span><span style="color:var(--navy);font-weight:600">~28%</span></div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:28%;background:var(--navy)"></div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>AI & Automation (6 uppdrag)</span><span style="color:var(--sand);font-weight:600">~24%</span></div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:24%;background:var(--sand)"></div></div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>Webbplatser (3 uppdrag)</span><span style="color:#6b8aad;font-weight:600">~15%</span></div>
+      <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:15%;background:#6b8aad"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     VY 3: KUNDER & PROJEKT
+══════════════════════════════════════════ -->
+<div id="v-kunder" class="view">
+  <div class="page-header">
+    <h2>Kunder & Projekt</h2>
+    <p>Kundtillväxt, uppdragsmix och kapacitetsutnyttjande</p>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi good">
+      <div class="kpi-label">Aktiva kunder jun</div>
+      <div class="kpi-val">18</div>
+      <div class="kpi-sub up">↑ +28% sedan jan</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Nya kunder HY1</div>
+      <div class="kpi-val">10</div>
+      <div class="kpi-sub neu">snitt 1,7/mån</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">Avslutade HY1</div>
+      <div class="kpi-val">4</div>
+      <div class="kpi-sub neu">churn 40% av nya</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">Aktiva projekt jun</div>
+      <div class="kpi-val">18</div>
+      <div class="kpi-sub up">↑ från 11 i jan</div>
+    </div>
+    <div class="kpi warn">
+      <div class="kpi-label">Fakturerbara tim jun</div>
+      <div class="kpi-val">854h</div>
+      <div class="kpi-sub dn">↓ från 878h i maj</div>
+    </div>
+    <div class="kpi good">
+      <div class="kpi-label">NPS maj (bästa)</div>
+      <div class="kpi-val">44</div>
+      <div class="kpi-sub neu">jun: 40 (−4)</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-title">Kundtillväxt — nya, avslutade och aktiva</div>
+      <div class="chart-wrap" style="height:210px"><canvas id="c-cust-growth"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Uppdragsmix per tjänst</div>
+      <div class="chart-wrap" style="height:210px"><canvas id="c-proj-mix"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Fakturerbara timmar och debiteringsgrad</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="c-hours"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Offertar — skickade och vunna</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="c-offers"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     VY 4: ÅTGÄRDER
+══════════════════════════════════════════ -->
+<div id="v-atgarder" class="view">
+  <div class="page-header">
+    <h2>Vad bör vi göra annorlunda?</h2>
+    <p>Prioriterade åtgärder baserade på halvårsdata</p>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div style="margin-bottom:28px">
+    <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Vad går bra</div>
+
+    <div class="insight">
+      <div class="insight-top">
+        <div class="insight-title">AI & automation är vår starkaste tillväxtmotor</div>
+        <span class="badge good">✓ Bra</span>
+      </div>
+      <div class="insight-body">Antalet AI-uppdrag har trefaldigats på sex månader (2→6) och är den enda tjänst som växer varje enskild månad. Det är ett tydligt marknadssignal — kunderna efterfrågar det och vi levererar. Mer synlighet på detta bör vara en prioritet inför hösten.</div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-top">
+        <div class="insight-title">Abonnemangsinkomsterna bygger en stabil grund</div>
+        <span class="badge good">✓ Bra</span>
+      </div>
+      <div class="insight-body">Återkommande intäkter stiger varje månad och utgör nu 47% av omsättningen. Det ger förutsägbarhet och minskar behovet av att jaga nya projektaffärer hela tiden. Målet bör vara att nå 55–60% inom ett år.</div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-top">
+        <div class="insight-title">Omsättningstillväxten är stark — +42% på halvåret</div>
+        <span class="badge good">✓ Bra</span>
+      </div>
+      <div class="insight-body">Från 578k i januari till 821k i juni. Bolaget är på väg mot en årstakt kring 9–10 Mkr. Januari var den enda förlustemånaden och sedan dess har varje månad gått med vinst.</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:28px">
+    <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#b8860b;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">Vad behöver uppmärksamhet</div>
+
+    <div class="insight warn">
+      <div class="insight-top">
+        <div class="insight-title">Debiteringsgraden sjunker — teamet tappar fakturerbar tid</div>
+        <span class="badge warn">⚠ Obs</span>
+      </div>
+      <div class="insight-body">76% i mars → 67% i juni. Det är nio procentenheter på tre månader. På 854 timmar totalt innebär det att cirka 75 timmar per månad inte faktureras som borde. Vid 1 200 kr/tim är det ~90 000 kr i uteblivna intäkter per månad. Trolig orsak: fler parallella projekt och en ny medarbetare som inte är fullt integrerad.</div>
+    </div>
+
+    <div class="insight warn">
+      <div class="insight-top">
+        <div class="insight-title">Pipelinen minskar i juni — risk för svagt Q3</div>
+        <span class="badge warn">⚠ Obs</span>
+      </div>
+      <div class="insight-body">I juni skickades bara 9 offerter (mot 13 i maj) och bara 2 vanns (mot 4 i maj). Vinstfrekvensen är stabil (~22%), men volymen är för låg. Kombinerat med att sommar bromsar beslut kan det ge ett svagt september om inget görs nu.</div>
+    </div>
+
+    <div class="insight warn">
+      <div class="insight-top">
+        <div class="insight-title">Kundbortfall är högt relativt inflöde</div>
+        <span class="badge warn">⚠ Obs</span>
+      </div>
+      <div class="insight-body">4 kunder har avslutat under halvåret, mot 10 nya. Det är 40% churntakt i förhållande till nytillkomna. Varje förlorad kund kostar mer än att behålla den — en strukturerad uppföljning av avslutade kunder bör göras för att förstå orsakerna.</div>
+    </div>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Prioriterade åtgärder</div>
+
+  <div class="rec">
+    <div class="rec-num">1</div>
+    <div>
+      <div class="rec-title">Sätt ett debiteringsgrads-golv på 72% och följ upp veckovis</div>
+      <div class="rec-body">Tilldela en person ansvar för att följa fakturerbara timmar varje vecka. Identifiera vilka projekt eller medarbetare som drar ned snittet. Målet 72% är realistiskt och återställer ca 43 000 kr/mån i potentiella intäkter jämfört med dagens nivå.</div>
+      <span class="rec-tag urgent">Åtgärda nu</span>
+      <span class="rec-tag">Intern process</span>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="rec-num">2</div>
+    <div>
+      <div class="rec-title">Accelerera AI & automation-marknadsföringen inför hösten</div>
+      <div class="rec-body">Det finns tydlig efterfrågan och vi har bevisad leveransförmåga. Skriv 2–3 kortare kundcase baserade på befintliga AI-uppdrag och publicera på LinkedIn och webbplatsen i juli–augusti. Sikta på att öka från 6 till 9 aktiva AI-uppdrag i Q3.</div>
+      <span class="rec-tag growth">Tillväxt</span>
+      <span class="rec-tag">Marknadsföring</span>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="rec-num">3</div>
+    <div>
+      <div class="rec-title">Skicka minst 12 offerter per månad under juli–september</div>
+      <div class="rec-body">Med en vinstfrekvens på ~22% och ett snitt-kundvärde på 45 000 kr/mån ger 12 offerter statistiskt 2–3 nya kunder. Boka prospekteringstid i kalendern nu — sommaren är rätt läge att ringa samtal som ger beslut i september.</div>
+      <span class="rec-tag urgent">Pipeline-risk</span>
+      <span class="rec-tag">Försäljning</span>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="rec-num" style="background:var(--sand);color:var(--navy)">4</div>
+    <div>
+      <div class="rec-title">Genomför exit-intervjuer med avslutade kunder</div>
+      <div class="rec-body">4 kunder har lämnat under halvåret utan att vi vet varför. Kontakta dem, kort och enkelt — en fråga: "Vad fick dig att avsluta?" Svaren kan ge insikter som är mer värdefulla än en ny kund. Målet är att förstå om det är pris, leverans, kommunikation eller något annat.</div>
+      <span class="rec-tag">Kundinsikt</span>
+      <span class="rec-tag">Retention</span>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div class="rec-num" style="background:#6b8aad">5</div>
+    <div>
+      <div class="rec-title">Sätt ett mål: 55% abonnemangsandel i december</div>
+      <div class="rec-body">Idag är 47% av intäkterna återkommande. Att nå 55% är möjligt om nya kunder styrs mot löpande avtal snarare än enstaka projekt. Gör det till ett aktivt val i offerter — presentera alltid ett månadspaket som förstaval.</div>
+      <span class="rec-tag growth">Intäktsmix</span>
+      <span class="rec-tag">Strategi</span>
+    </div>
+  </div>
+
+</div><!-- /view -->
+
+<script>
+const M=['Jan','Feb','Mar','Apr','Maj','Jun'];
+const C={navy:'#1D3557',teal:'#2A9D8F',sand:'#E9C46A',red:'#E76F51',blue:'#6b8aad',teal2:'rgba(42,157,143,.15)'};
+
+Chart.defaults.font.family="'Inter', sans-serif";
+Chart.defaults.color='#4A5568';
+Chart.defaults.plugins.legend.labels.boxWidth=12;
+Chart.defaults.plugins.legend.labels.padding=14;
+
+function mk(id,cfg){
+  const el=document.getElementById(id);
+  if(!el)return;
+  return new Chart(el,cfg);
+}
+
+// ── ÖVERSIKT ──
+mk('c-overview-rev',{type:'bar',data:{labels:M,datasets:[
+  {label:'Abonnemang',data:[312000,318000,334000,356000,371000,382000],backgroundColor:C.teal,stack:'s'},
+  {label:'Projekt',   data:[266000,323000,390000,423000,492000,439000],backgroundColor:'rgba(42,157,143,.4)',stack:'s'}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{callback:v=>v/1000+'k'},grid:{color:'#edf0f4'}}}}});
+
+mk('c-overview-result',{type:'bar',data:{labels:M,datasets:[
+  {label:'Resultat',data:[-7000,61000,136000,137000,217000,169000],
+   backgroundColor:[-7000,61000,136000,137000,217000,169000].map(v=>v<0?C.red:C.teal)}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v/1000+'k'},grid:{color:'#edf0f4'}}}}});
+
+mk('c-overview-bill',{type:'line',data:{labels:M,datasets:[
+  {label:'Debiteringsgrad %',data:[72,74,76,71,68,67],
+   borderColor:C.navy,backgroundColor:'rgba(29,53,87,.07)',
+   borderWidth:2.5,pointBackgroundColor:M.map((_,i)=>i>=3?C.red:C.teal),pointRadius:5,tension:.3,fill:true}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{x:{grid:{display:false}},y:{min:60,max:82,ticks:{callback:v=>v+'%'},grid:{color:'#edf0f4'}}}}});
+
+// ── EKONOMI ──
+mk('c-eco-cost',{type:'bar',data:{labels:M,datasets:[
+  {label:'Personal',data:[491000,491000,491000,534000,534000,534000],backgroundColor:C.navy,stack:'c'},
+  {label:'Övrigt',  data:[94000,89000,97000,108000,112000,118000],backgroundColor:C.blue,stack:'c'}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{callback:v=>v/1000+'k'},grid:{color:'#edf0f4'}}}}});
+
+mk('c-eco-margin',{type:'line',data:{labels:M,datasets:[
+  {label:'Marginal %',data:[-1.2,9.5,18.8,17.6,25.1,20.6],
+   borderColor:C.sand,backgroundColor:'rgba(233,196,106,.12)',
+   borderWidth:2.5,pointBackgroundColor:C.sand,pointRadius:5,tension:.3,fill:true}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v+'%'},grid:{color:'#edf0f4'}}}}});
+
+mk('c-eco-split',{type:'bar',data:{labels:M,datasets:[
+  {label:'Abonnemang %',data:[54,50,46,46,43,47],backgroundColor:C.teal,stack:'s'},
+  {label:'Projekt %',   data:[46,50,54,54,57,53],backgroundColor:C.sand,stack:'s'}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#edf0f4'}}}}});
+
+// ── KUNDER ──
+mk('c-cust-growth',{data:{labels:M,datasets:[
+  {type:'bar',label:'Aktiva kunder',data:[14,15,16,17,18,18],backgroundColor:'rgba(29,53,87,.15)',yAxisID:'y2'},
+  {type:'line',label:'Nya kunder',data:[1,2,2,2,2,1],borderColor:C.teal,backgroundColor:'transparent',borderWidth:2,pointRadius:4,yAxisID:'y'},
+  {type:'line',label:'Avslutade',data:[0,1,1,1,1,1],borderColor:C.red,backgroundColor:'transparent',borderWidth:2,pointRadius:4,yAxisID:'y',borderDash:[4,3]}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{grid:{display:false}},
+    y:{min:0,max:4,ticks:{stepSize:1},grid:{color:'#edf0f4'}},
+    y2:{position:'right',min:10,max:22,ticks:{stepSize:2},grid:{display:false}}}}});
+
+mk('c-proj-mix',{type:'bar',data:{labels:M,datasets:[
+  {label:'SEO',         data:[5,5,6,6,6,6],backgroundColor:C.teal,stack:'s'},
+  {label:'Ads',         data:[4,4,4,5,5,5],backgroundColor:C.navy,stack:'s'},
+  {label:'Webb',        data:[2,3,3,3,4,3],backgroundColor:C.blue,stack:'s'},
+  {label:'AI/Automat.', data:[2,3,4,5,6,6],backgroundColor:C.sand,stack:'s'}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{stepSize:2},grid:{color:'#edf0f4'}}}}});
+
+mk('c-hours',{data:{labels:M,datasets:[
+  {type:'bar',label:'Fakturerbara timmar',data:[842,891,934,901,878,854],backgroundColor:'rgba(42,157,143,.2)',yAxisID:'y'},
+  {type:'line',label:'Debiteringsgrad %',data:[72,74,76,71,68,67],borderColor:C.red,backgroundColor:'transparent',borderWidth:2.5,pointRadius:4,yAxisID:'y2',tension:.3}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{grid:{display:false}},
+    y:{min:800,max:960,ticks:{stepSize:30},grid:{color:'#edf0f4'}},
+    y2:{position:'right',min:60,max:82,ticks:{callback:v=>v+'%'},grid:{display:false}}}}});
+
+mk('c-offers',{data:{labels:M,datasets:[
+  {type:'bar',label:'Skickade offerter',data:[8,10,12,11,13,9],backgroundColor:'rgba(29,53,87,.15)'},
+  {type:'line',label:'Vunna',data:[2,3,4,3,4,2],borderColor:C.teal,backgroundColor:'transparent',borderWidth:2.5,pointRadius:5,tension:.3}
+]},options:{responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{position:'top'}},
+  scales:{x:{grid:{display:false}},y:{ticks:{stepSize:2},grid:{color:'#edf0f4'}}}}});
+
+// ── TAB NAVIGATION ──
+function show(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('v-'+name).classList.add('active');
+  event.target.classList.add('active');
+  // lazy-init charts that may not have rendered yet
+  window.dispatchEvent(new Event('resize'));
+}
+</script>
+</body>
+</html>
