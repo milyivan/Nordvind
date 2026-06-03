@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordvind Digital AB — Digital utveckling som människor förstår</title>
+<meta name="description" content="Nordvind Digital hjälper små och medelstora företag att växa genom webbdesign, digital marknadsföring och AI-baserad automatisering. Uppsala.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Inter', sans-serif; color: #4A5568; background: #fff; line-height: 1.6; }
+img  { display: block; max-width: 100%; }
+a    { text-decoration: none; color: inherit; }
+
+/* ── TOKENS ── */
+:root {
+  --navy:  #1D3557;
+  --teal:  #2A9D8F;
+  --gray:  #F5F7FA;
+  --dark:  #4A5568;
+  --sand:  #E9C46A;
+  --white: #ffffff;
+  --max:   1140px;
+  --r:     10px;
+}
+
+/* ── UTILITY ── */
+.container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+.tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 16px;
+}
+.tag::before { content: '— '; }
+
+/* ── NAV ── */
+header {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(29,53,87,.08);
+}
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 66px;
+}
+.nav-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; font-size: 17px;
+  color: var(--navy); letter-spacing: .03em;
+}
+.nav-logo span { color: var(--teal); }
+.nav-links { display: flex; gap: 34px; align-items: center; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--dark);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-cta {
+  background: var(--navy); color: #fff;
+  padding: 9px 22px; border-radius: 6px;
+  font-size: 14px; font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  transition: background .2s;
+}
+.nav-cta:hover { background: var(--teal); color: #fff; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 110px 0 90px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(42,157,143,.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(233,196,106,.08) 0%, transparent 60%);
+}
+.hero-inner {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.hero-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 800; line-height: 1.12;
+  color: #fff; margin-bottom: 22px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--teal), #3dd6c6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 17px; line-height: 1.75;
+  color: rgba(255,255,255,.7); margin-bottom: 36px;
+  max-width: 480px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--teal); color: #fff;
+  padding: 14px 28px; border-radius: 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; font-weight: 700;
+  transition: all .2s; display: inline-block;
+}
+.btn-primary:hover { background: #23877b; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(42,157,143,.35); }
+.btn-ghost {
+  border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.85);
+  padding: 14px 28px; border-radius: 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; font-weight: 600;
+  transition: all .2s; display: inline-block;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.6); color: #fff; }
+
+/* HERO CARD */
+.hero-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 16px; padding: 36px;
+  backdrop-filter: blur(8px);
+}
+.hero-card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.stat-row { display: flex; gap: 0; }
+.stat {
+  flex: 1; padding: 16px 0;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+.stat:last-child { border-right: none; padding-left: 20px; }
+.stat:first-child { padding-right: 20px; }
+.stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 34px; font-weight: 800;
+  color: #fff; line-height: 1;
+}
+.stat-num span { color: var(--teal); }
+.stat-label { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 4px; }
+.hero-services {
+  margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.service-chip {
+  background: rgba(42,157,143,.15);
+  border: 1px solid rgba(42,157,143,.3);
+  color: rgba(255,255,255,.8);
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 20px;
+}
+
+/* ── LOGOS / SOCIAL PROOF ── */
+.proof {
+  background: var(--gray);
+  padding: 28px 0;
+  border-bottom: 1px solid #e8ecf2;
+}
+.proof-inner {
+  display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+}
+.proof-label {
+  font-size: 12px; color: var(--dark); opacity: .5;
+  font-weight: 500; white-space: nowrap;
+  flex-shrink: 0;
+}
+.proof-logos { display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+.proof-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--dark); opacity: .3;
+  letter-spacing: .04em;
+}
+
+/* ── SECTION BASE ── */
+section { padding: 96px 0; }
+.section-header { max-width: 600px; margin-bottom: 56px; }
+.section-header.center { max-width: 640px; margin: 0 auto 56px; text-align: center; }
+h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800; color: var(--navy); line-height: 1.2;
+  margin-bottom: 16px;
+}
+.lead { font-size: 17px; line-height: 1.75; }
+
+/* ── SERVICES ── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.service-card {
+  background: var(--gray);
+  border-radius: var(--r);
+  padding: 32px 28px;
+  border: 1px solid transparent;
+  transition: all .25s;
+  position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--teal);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s;
+}
+.service-card:hover { background: #fff; border-color: #e2e8f0; box-shadow: 0 8px 30px rgba(0,0,0,.07); transform: translateY(-3px); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  background: rgba(42,157,143,.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.service-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--navy); margin-bottom: 10px;
+}
+.service-card p { font-size: 14px; line-height: 1.7; }
+
+/* ── HOW WE WORK ── */
+.how { background: var(--navy); }
+.how h2 { color: #fff; }
+.how .lead { color: rgba(255,255,255,.65); }
+.how .tag { color: var(--sand); }
+.steps {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2px; margin-top: 52px;
+}
+.step {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 32px 26px;
+  position: relative;
+  transition: background .2s;
+}
+.step:first-child  { border-radius: var(--r) 0 0 var(--r); }
+.step:last-child   { border-radius: 0 var(--r) var(--r) 0; }
+.step:hover { background: rgba(255,255,255,.07); }
+.step-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700;
+  color: var(--teal); letter-spacing: .1em;
+  margin-bottom: 16px;
+}
+.step h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: #fff; margin-bottom: 10px;
+}
+.step p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.55); }
+
+/* ── VALUES / APPROACH ── */
+.values-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: center;
+}
+.values-text .section-header { margin-bottom: 32px; }
+.value-list { display: flex; flex-direction: column; gap: 20px; }
+.value-item { display: flex; gap: 16px; align-items: flex-start; }
+.value-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--teal); flex-shrink: 0; margin-top: 8px;
+}
+.value-item h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); margin-bottom: 4px;
+}
+.value-item p { font-size: 14px; line-height: 1.65; }
+
+.values-visual {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.v-card {
+  background: var(--gray);
+  border-radius: var(--r); padding: 28px 22px;
+  text-align: center;
+}
+.v-card:first-child { grid-column: span 2; background: var(--navy); }
+.v-card-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 38px; font-weight: 800;
+  color: var(--teal); line-height: 1;
+}
+.v-card:first-child .v-card-num { font-size: 48px; color: #fff; }
+.v-card-label {
+  font-size: 13px; color: var(--dark); margin-top: 6px;
+}
+.v-card:first-child .v-card-label { color: rgba(255,255,255,.55); }
+.v-card-sub {
+  font-size: 11px; color: var(--teal);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; letter-spacing: .06em;
+  margin-top: 4px; text-transform: uppercase;
+}
+
+/* ── QUOTE ── */
+.quote-section { background: var(--teal); padding: 72px 0; }
+.quote-inner { max-width: 780px; margin: 0 auto; text-align: center; }
+blockquote {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700; color: #fff;
+  line-height: 1.3; margin-bottom: 20px;
+}
+blockquote::before { content: '\201C'; }
+blockquote::after  { content: '\201D'; }
+.quote-source { font-size: 14px; color: rgba(255,255,255,.7); }
+
+/* ── CTA ── */
+.cta-section { background: var(--gray); padding: 96px 0; }
+.cta-box {
+  background: var(--navy);
+  border-radius: 16px; padding: 64px;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 40px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute; right: -60px; top: -60px;
+  width: 280px; height: 280px; border-radius: 50%;
+  background: rgba(42,157,143,.15);
+}
+.cta-box h2 { color: #fff; font-size: 32px; margin-bottom: 10px; }
+.cta-box p  { color: rgba(255,255,255,.65); font-size: 16px; }
+.cta-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; flex-shrink: 0; }
+.btn-sand {
+  background: var(--sand); color: var(--navy);
+  padding: 14px 30px; border-radius: 7px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px; font-weight: 700;
+  transition: all .2s; display: inline-block; white-space: nowrap;
+}
+.btn-sand:hover { background: #f0cc5f; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(233,196,106,.35); }
+.cta-note { font-size: 12px; color: rgba(255,255,255,.4); }
+
+/* ── FOOTER ── */
+footer {
+  background: #131f2e;
+  padding: 56px 0 32px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand .nav-logo { margin-bottom: 14px; display: block; }
+.footer-brand p { font-size: 14px; color: rgba(255,255,255,.4); line-height: 1.7; max-width: 240px; }
+footer h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.35); margin-bottom: 16px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,.55); transition: color .2s; }
+.footer-links a:hover { color: var(--teal); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-copy { font-size: 13px; color: rgba(255,255,255,.25); }
+.footer-loc  { font-size: 13px; color: rgba(255,255,255,.25); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  .hero-inner      { grid-template-columns: 1fr; }
+  .hero-card       { display: none; }
+  .services-grid   { grid-template-columns: 1fr 1fr; }
+  .steps           { grid-template-columns: 1fr 1fr; }
+  .step:first-child  { border-radius: var(--r) 0 0 0; }
+  .step:nth-child(2) { border-radius: 0 var(--r) 0 0; }
+  .step:nth-child(3) { border-radius: 0 0 0 var(--r); }
+  .step:last-child   { border-radius: 0 0 var(--r) 0; }
+  .values-grid     { grid-template-columns: 1fr; }
+  .cta-box         { grid-template-columns: 1fr; padding: 40px; }
+  .cta-actions     { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  .footer-grid     { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  section { padding: 64px 0; }
+  .services-grid { grid-template-columns: 1fr; }
+  .steps         { grid-template-columns: 1fr; }
+  .step:first-child, .step:nth-child(2),
+  .step:nth-child(3), .step:last-child { border-radius: 0; }
+  .steps .step:first-child { border-radius: var(--r) var(--r) 0 0; }
+  .steps .step:last-child  { border-radius: 0 0 var(--r) var(--r); }
+  .nav-links .nav-link-hide { display: none; }
+  .footer-grid   { grid-template-columns: 1fr; }
+  .cta-box       { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<header>
+  <nav class="container">
+    <a href="#" class="nav-logo">NORDVIND <span>DIGITAL</span></a>
+    <div class="nav-links">
+      <a href="#tjanster" class="nav-link-hide">Tjänster</a>
+      <a href="#hur-vi-jobbar" class="nav-link-hide">Hur vi jobbar</a>
+      <a href="#om-oss" class="nav-link-hide">Om oss</a>
+      <a href="#kontakt" class="nav-cta">Kontakta oss</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-label">Uppsala · Grundat 2021</div>
+        <h1>Digital tillväxt som <em>faktiskt fungerar</em> i vardagen.</h1>
+        <p class="hero-sub">Vi hjälper små och medelstora företag att synas, växa och automatisera — utan krångel och utan att lämna er ensamma med tekniken.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn-primary">Boka ett möte</a>
+          <a href="#tjanster" class="btn-ghost">Se vad vi gör</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">Nordvind i siffror</div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">10<span>+</span></div>
+            <div class="stat-label">Medarbetare</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3<span>år</span></div>
+            <div class="stat-label">I branschen</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">50<span>+</span></div>
+            <div class="stat-label">Kunder</div>
+          </div>
+        </div>
+        <div class="hero-services">
+          <span class="service-chip">SEO</span>
+          <span class="service-chip">Google Ads</span>
+          <span class="service-chip">Webbdesign</span>
+          <span class="service-chip">AI-automatisering</span>
+          <span class="service-chip">Sociala medier</span>
+          <span class="service-chip">Analys</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROOF ══════════ -->
+<div class="proof">
+  <div class="container">
+    <div class="proof-inner">
+      <span class="proof-label">Vi jobbar med företag inom</span>
+      <div class="proof-logos">
+        <span class="proof-logo">FASTIGHETER</span>
+        <span class="proof-logo">E-HANDEL</span>
+        <span class="proof-logo">KONSULT</span>
+        <span class="proof-logo">INDUSTRI</span>
+        <span class="proof-logo">TJÄNSTEFÖRETAG</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TJÄNSTER ══════════ -->
+<section id="tjanster">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Vad vi gör</span>
+      <h2>Allt du behöver för att växa digitalt.</h2>
+      <p class="lead">Vi kombinerar rätt kanaler med rätt teknik — och ser till att det ger affärsnytta, inte bara aktivitet.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Webbplatser & e-handel</h3>
+        <p>Snabba, lättnavigerade sajter som konverterar besökare till kunder. Vi bygger för att sälja.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>SEO & innehållsstrategi</h3>
+        <p>Hamna på första sidan när dina kunder söker. Organisk synlighet som ger resultat på lång sikt.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📣</div>
+        <h3>Google Ads</h3>
+        <p>Annonsering som är uppsatt rätt från start — med tydlig uppföljning på varje krona du investerar.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Sociala medier</h3>
+        <p>Närvaro på rätt kanaler med rätt ton. Innehåll som bygger förtroende och driver trafik.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI-assistenter</h3>
+        <p>Smarta lösningar för kundservice och interna processer. Sparar tid och ger bättre kundupplevelse.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Automatisering</h3>
+        <p>Slipp manuellt arbete. Vi automatiserar administrativa flöden så att ni kan fokusera på det som räknas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HUR VI JOBBAR ══════════ -->
+<section class="how" id="hur-vi-jobbar">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Hur vi jobbar</span>
+      <h2>Enkelt, transparent och med fokus på resultat.</h2>
+      <p class="lead">Vi tror inte på komplicerade processer. Ni ska alltid veta vad vi gör, varför vi gör det och vad det ger.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Vi lyssnar</h3>
+        <p>Första mötet handlar om er verksamhet, era kunder och vad ni vill uppnå — inte om att sälja in ett paket.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Vi föreslår</h3>
+        <p>Ett konkret förslag med tydligt upplägg, budget och förväntade resultat. Inga vaga löften, ingen krånglig jargong.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Vi levererar</h3>
+        <p>En senior kontaktperson som ni känner igen. Snabb återkoppling. Lösningar som faktiskt används i vardagen.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Vi följer upp</h3>
+        <p>Enkel månadsrapport som visar vad som händer och vad vi gör härnäst. Ni behöver inte förstå varje teknisk detalj.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ OM OSS ══════════ -->
+<section id="om-oss">
+  <div class="container">
+    <div class="values-grid">
+      <div class="values-text">
+        <div class="section-header">
+          <span class="tag">Om oss</span>
+          <h2>En byrå som bryr sig om er försäljning — inte bara er synlighet.</h2>
+          <p class="lead">Vi grundades 2021 i Uppsala med en tydlig idé: att göra avancerad digital teknik tillgänglig för företag som inte har egna stora marknads- eller IT-avdelningar.</p>
+        </div>
+        <div class="value-list">
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Personlig rådgivning</h4>
+              <p>Ni får alltid en senior kontaktperson — inte ett nytt ansikte varje gång ni hör av er.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Rak och ärlig kommunikation</h4>
+              <p>Vi berättar vad som fungerar och vad som inte fungerar. Inga tomma löften.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-dot"></div>
+            <div>
+              <h4>Partnerskap på riktigt</h4>
+              <p>Vi mäter framgång i era resultat. Säljer ni mer, gör ni mer nytta — det är när vi lyckats.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="values-visual">
+        <div class="v-card">
+          <div class="v-card-num">2021</div>
+          <div class="v-card-label">Grundat i Uppsala</div>
+          <div class="v-card-sub">Tre år i branschen</div>
+        </div>
+        <div class="v-card">
+          <div class="v-card-num">10</div>
+          <div class="v-card-label">Medarbetare</div>
+        </div>
+        <div class="v-card">
+          <div class="v-card-num">6</div>
+          <div class="v-card-label">Tjänsteområden</div>
+        </div>
+        <div class="v-card" style="background:rgba(42,157,143,.1); border:1px solid rgba(42,157,143,.2);">
+          <div class="v-card-num" style="color:var(--navy)">Norden</div>
+          <div class="v-card-label">Kunder i Sverige och Norden</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ QUOTE ══════════ -->
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-inner">
+      <blockquote>Digital utveckling som människor förstår och använder.</blockquote>
+      <p class="quote-source">Nordvind Digital AB · Uppsala</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section" id="kontakt">
+  <div class="container">
+    <div class="cta-box">
+      <div>
+        <h2>Redo att komma igång?</h2>
+        <p>Boka ett kostnadsfritt möte. Vi lyssnar på er situation och berättar rakt ut vad vi tror kan hjälpa — utan säljsnack.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="mailto:hej@nordvinddigital.se" class="btn-sand">Skicka ett mail</a>
+        <span class="cta-note">hej@nordvinddigital.se</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo">NORDVIND <span>DIGITAL</span></span>
+        <p>Digital utveckling som människor förstår och använder. Baserade i Uppsala sedan 2021.</p>
+      </div>
+      <div>
+        <h4>Tjänster</h4>
+        <ul class="footer-links">
+          <li><a href="#tjanster">Webbplatser</a></li>
+          <li><a href="#tjanster">SEO</a></li>
+          <li><a href="#tjanster">Google Ads</a></li>
+          <li><a href="#tjanster">AI & Automatisering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Företaget</h4>
+        <ul class="footer-links">
+          <li><a href="#om-oss">Om oss</a></li>
+          <li><a href="#hur-vi-jobbar">Hur vi jobbar</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:hej@nordvinddigital.se">hej@nordvinddigital.se</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Uppsala, Sverige</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Nordvind Digital AB. Org.nr 559XXX-XXXX.</span>
+      <span class="footer-loc">Uppsala · Sverige</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
