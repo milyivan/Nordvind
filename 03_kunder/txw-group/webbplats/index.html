@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TXW Group – Mat och träning efter dig</title>
+<meta name="description" content="TXW Group kombinerar café, skräddarsydd kost och träning. Bli medlem och få en plan efter ditt behov – eller bli personlig tränare och tjäna pengar på att träna andra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#1E3A2A;
+    --green-700:#2E5B3E;
+    --green-500:#5A8A4F;
+    --green-100:#E4ECDD;
+    --brown-900:#3A281C;
+    --brown-700:#6B4A32;
+    --brown-400:#A8805A;
+    --brown-100:#EFE5D8;
+    --cream:#F8F4EC;
+    --ink:#22201C;
+    --muted:#5E584F;
+    --radius:20px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.wordmark{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+  h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:900}
+  h2{font-size:clamp(2rem,4vw,3rem);font-weight:800}
+  h3{font-size:1.3rem;font-weight:700}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:Archivo,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green-500)}
+  .lead{font-size:1.18rem;color:var(--muted);max-width:56ch}
+  section{padding:110px 0}
+  :focus-visible{outline:3px solid var(--brown-400);outline-offset:3px;border-radius:6px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .2s,color .2s;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-green{background:var(--green-700);color:#fff}
+  .btn-green:hover{background:var(--green-900)}
+  .btn-brown{background:var(--brown-700);color:#fff}
+  .btn-brown:hover{background:var(--brown-900)}
+  .btn-ghost{border-color:currentColor;color:var(--green-900)}
+  .btn-light{background:var(--cream);color:var(--green-900)}
+  .arrow{transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* Logo */
+  .wordmark{display:inline-flex;align-items:center;gap:.28em;font-weight:900;font-size:1.5rem;text-decoration:none;color:var(--green-900)}
+  .wordmark .txw{letter-spacing:-.01em}
+  .wordmark .group{display:inline-flex;align-items:center;font-weight:700;color:var(--brown-700);letter-spacing:.02em}
+  .wordmark .o{width:.86em;height:.86em;margin:0 .02em}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(248,244,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,40,28,.08)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:500;color:var(--muted);font-size:.96rem}
+  .nav-links a:hover{color:var(--green-900)}
+  .nav-links a.nav-cta{padding:11px 20px;color:#fff}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .menu-btn span{display:block;width:24px;height:2px;background:var(--green-900);margin:5px 0;border-radius:2px}
+
+  /* Hero */
+  .hero{padding:80px 0 100px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+  .hero h1 em{font-style:normal;color:var(--green-700)}
+  .hero h1 .brown{color:var(--brown-700)}
+  .hero .lead{margin:24px 0 36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:28px;font-size:.92rem;color:var(--muted);display:flex;gap:10px;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green-500);flex:none}
+  .hero-art{position:relative;aspect-ratio:1/1;max-width:500px;justify-self:center;width:100%}
+  .hero-art .big-o{width:100%;height:100%}
+  .chip{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px -18px rgba(58,40,28,.35);font-size:.9rem;display:flex;gap:12px;align-items:center}
+  .chip b{display:block;font-family:Archivo,sans-serif;font-size:1rem}
+  .chip small{color:var(--muted)}
+  .chip .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .chip-1{top:8%;left:-6%}
+  .chip-2{bottom:10%;right:-4%}
+  .chip-1 .ic{background:var(--green-100)}
+  .chip-2 .ic{background:var(--brown-100)}
+
+  /* Unique strip */
+  .strip{background:var(--green-900);color:var(--cream);padding:34px 0}
+  .strip ul{display:flex;justify-content:space-between;gap:24px;list-style:none;flex-wrap:wrap;font-family:Archivo,sans-serif;font-weight:700;font-size:1.15rem}
+  .strip li{display:flex;align-items:center;gap:12px}
+  .strip li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brown-400)}
+
+  /* Concept */
+  .concept-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pillar{background:#fff;border-radius:var(--radius);padding:34px;border:1px solid rgba(58,40,28,.07)}
+  .pillar .num{font-family:Archivo,sans-serif;font-weight:900;font-size:.9rem;color:var(--brown-400);margin-bottom:26px;display:block}
+  .pillar svg{margin-bottom:22px}
+  .pillar h3{margin-bottom:10px}
+  .pillar p{color:var(--muted)}
+
+  /* Two paths */
+  .paths{background:var(--brown-100)}
+  .paths-head{text-align:center;max-width:700px;margin:0 auto 56px}
+  .paths-head .lead{margin:18px auto 0}
+  .path-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .path{border-radius:28px;padding:48px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:520px}
+  .path-member{background:var(--green-700)}
+  .path-trainer{background:var(--brown-700)}
+  .path .tag{display:inline-block;align-self:flex-start;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.04em;margin-bottom:26px}
+  .path h3{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;margin-bottom:16px}
+  .path p{opacity:.88;margin-bottom:26px;max-width:42ch}
+  .path ul{list-style:none;display:grid;gap:12px;margin-bottom:36px}
+  .path li{display:flex;gap:12px;align-items:flex-start}
+  .path li svg{flex:none;margin-top:3px}
+  .path .btn{margin-top:auto;align-self:flex-start}
+  .path .deco{position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;opacity:.1}
+
+  /* Steps */
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px;counter-reset:s}
+  .step{position:relative;padding-top:28px;border-top:3px solid var(--green-100)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:Archivo,sans-serif;font-weight:900;font-size:2.6rem;color:var(--green-700);display:block;margin-bottom:12px;line-height:1}
+  .step h3{margin-bottom:8px}
+  .step p{color:var(--muted);font-size:.97rem}
+
+  /* Food */
+  .food{background:var(--green-900);color:var(--cream)}
+  .food-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .food .eyebrow{color:var(--brown-400)}
+  .food .lead{color:rgba(248,244,236,.78);margin:20px 0 34px}
+  .emblem-wrap{position:relative;max-width:440px;width:100%;justify-self:center}
+  .emblem-wrap svg{width:100%;height:auto}
+  .food-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fact{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px}
+  .fact h3{font-size:1.05rem;margin-bottom:6px;color:#fff}
+  .fact p{font-size:.93rem;color:rgba(248,244,236,.72)}
+
+  /* Trainer */
+  .trainer-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .trainer .lead{margin:20px 0 30px}
+  .formula{background:#fff;border-radius:28px;padding:44px;border:1px solid rgba(58,40,28,.08)}
+  .formula-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.3rem,2.4vw,1.75rem)}
+  .formula-row .pill{padding:10px 18px;border-radius:14px}
+  .p-green{background:var(--green-100);color:var(--green-900)}
+  .p-brown{background:var(--brown-100);color:var(--brown-900)}
+  .p-dark{background:var(--green-900);color:#fff}
+  .formula-row .op{color:var(--brown-400)}
+  .formula hr{border:0;border-top:1px solid rgba(58,40,28,.1);margin:32px 0}
+  .benefits{list-style:none;display:grid;gap:18px}
+  .benefits li{display:flex;gap:14px}
+  .benefits .ic{width:42px;height:42px;border-radius:12px;background:var(--brown-100);display:grid;place-items:center;flex:none}
+  .benefits b{display:block}
+  .benefits span{color:var(--muted);font-size:.95rem}
+
+  /* Founder */
+  .founder{background:var(--green-100)}
+  .founder-card{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;max-width:960px;margin:0 auto}
+  .avatar{width:220px;height:220px;border-radius:50%;background:var(--green-700);display:grid;place-items:center;color:var(--cream);font-family:Archivo,sans-serif;font-weight:900;font-size:5rem;position:relative}
+  .avatar::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px dashed var(--brown-400);opacity:.6}
+  blockquote{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;color:var(--green-900);margin:16px 0 20px}
+  .founder p{color:var(--muted)}
+
+  /* Join form */
+  .join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+  .join .lead{margin:18px 0 26px}
+  .contact-list{list-style:none;display:grid;gap:10px;color:var(--muted)}
+  form{background:#fff;border-radius:28px;padding:40px;border:1px solid rgba(58,40,28,.08)}
+  .toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border-radius:999px;padding:5px;margin-bottom:28px}
+  .toggle input{position:absolute;opacity:0;pointer-events:none}
+  .toggle label{text-align:center;padding:12px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+  #t-member:checked + label{background:var(--green-700);color:#fff}
+  #t-trainer:checked + label{background:var(--brown-700);color:#fff}
+  #t-member:focus-visible + label,#t-trainer:focus-visible + label{outline:3px solid var(--brown-400);outline-offset:2px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid #DDD5C8;background:#fff;font:inherit;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green-500)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .only-trainer{display:none}
+  form.is-trainer .only-trainer{display:block}
+  form.is-trainer .only-member{display:none}
+  form .btn{width:100%;justify-content:center;margin-top:8px}
+  .form-note{font-size:.82rem;color:var(--muted);margin-top:14px;text-align:center}
+  .thanks{display:none;text-align:center;padding:30px 0}
+  .thanks h3{font-size:1.6rem;margin:18px 0 8px;color:var(--green-900)}
+  form.sent .form-body{display:none}
+  form.sent .thanks{display:block}
+
+  /* Footer */
+  footer{background:var(--brown-900);color:rgba(248,244,236,.75);padding:60px 0 36px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  footer .wordmark .txw{color:var(--cream)}
+  footer .wordmark .group{color:var(--brown-400)}
+  .foot-links{display:flex;gap:28px;list-style:none;flex-wrap:wrap}
+  .foot-links a{text-decoration:none}
+  .foot-links a:hover{color:#fff}
+  .foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* Responsive */
+  @media (max-width:980px){
+    section{padding:80px 0}
+    .hero-grid,.concept-head,.food-grid,.trainer-grid,.join-grid{grid-template-columns:1fr;gap:44px}
+    .hero-art{max-width:400px}
+    .pillars{grid-template-columns:1fr}
+    .path-grid{grid-template-columns:1fr}
+    .path{min-height:0}
+    .steps-grid{grid-template-columns:1fr 1fr}
+    .founder-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .nav-links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--cream);padding:24px;gap:18px;border-bottom:1px solid rgba(58,40,28,.1)}
+    .nav-links.open{display:flex}
+    .menu-btn{display:block}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .steps-grid,.food-facts,.field-row{grid-template-columns:1fr}
+    .path,.formula,form{padding:30px 24px}
+    .chip-1{left:0}.chip-2{right:0}
+    .strip ul{flex-direction:column;gap:12px}
+    .avatar{width:160px;height:160px;font-size:3.6rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- Återanvändbar symbol: O med stek i mitten -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="steak-o" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#2E5B3E" stroke-width="9"/>
+      <path d="M19.5 31c0-7.5 7-12.5 14.5-12 7.8.5 12 6 11.4 12.6-.6 7-6.4 12.4-14 12.4-7 0-11.9-5.2-11.9-13Z" fill="#6B4A32"/>
+      <path d="M19.5 31c0-7.5 7-12.5 14.5-12 7.8.5 12 6 11.4 12.6" fill="none" stroke="#E7D3B8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M27 25.5c3.6 3 5.6 7 5 12.5" fill="none" stroke="#E7D3B8" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="37.5" cy="33" r="2.6" fill="#E7D3B8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <nav class="wrap" aria-label="Huvudmeny">
+    <a href="#top" class="wordmark" aria-label="TXW Group – till startsidan">
+      <span class="txw">TXW</span>
+      <span class="group">GR<svg class="o" aria-hidden="true"><use href="#steak-o"/></svg>UP</span>
+    </a>
+    <button class="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#konceptet">Konceptet</a></li>
+      <li><a href="#medlem">Medlem</a></li>
+      <li><a href="#maten">Maten</a></li>
+      <li><a href="#tranare">Bli tränare</a></li>
+      <li><a href="#anmal" class="btn btn-green nav-cta">Kom igång</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Café · Kost · Träning</p>
+        <h1>Ät efter <em>din kropp</em>.<br>Träna efter <em>ditt mål</em>.<br><span class="brown">Tjäna på att träna.</span></h1>
+        <p class="lead">TXW är ett café där maten följer din personliga kostplan – och ett gym där träningen gör detsamma. Kom hit för att må bättre, eller för att jobba som personlig tränare.</p>
+        <div class="hero-ctas">
+          <a href="#medlem" class="btn btn-green">Bli medlem <span class="arrow">→</span></a>
+          <a href="#tranare" class="btn btn-ghost">Bli personlig tränare</a>
+        </div>
+        <p class="hero-note"><span class="dot"></span>Två vägar in. Ett och samma ställe.</p>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <svg class="big-o" viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="168" fill="#E4ECDD"/>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#2E5B3E" stroke-width="36"/>
+          <!-- tallrik -->
+          <circle cx="200" cy="200" r="104" fill="#fff"/>
+          <circle cx="200" cy="200" r="90" fill="none" stroke="#EFE5D8" stroke-width="2"/>
+          <!-- stek -->
+          <path d="M138 196c0-30 28-50 58-48 31 2 48 24 46 50-2 28-26 50-56 50-28 0-48-21-48-52Z" fill="#6B4A32"/>
+          <path d="M138 196c0-30 28-50 58-48 31 2 48 24 46 50" fill="none" stroke="#E7D3B8" stroke-width="7" stroke-linecap="round"/>
+          <path d="M168 174c14 12 22 28 20 50" fill="none" stroke="#E7D3B8" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="212" cy="206" r="9" fill="#E7D3B8"/>
+          <!-- grönt -->
+          <ellipse cx="246" cy="150" rx="20" ry="11" transform="rotate(-35 246 150)" fill="#5A8A4F"/>
+          <ellipse cx="262" cy="176" rx="16" ry="9" transform="rotate(-10 262 176)" fill="#2E5B3E"/>
+          <ellipse cx="150" cy="256" rx="18" ry="10" transform="rotate(25 150 256)" fill="#5A8A4F"/>
+          <circle cx="250" cy="250" r="9" fill="#A8805A"/>
+          <circle cx="264" cy="236" r="7" fill="#A8805A"/>
+        </svg>
+        <div class="chip chip-1">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E5B3E" stroke-width="2.2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span>
+          <span><b>Din kostplan</b><small>Anpassad efter dig</small></span>
+        </div>
+        <div class="chip chip-2">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4A32" stroke-width="2.2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></span>
+          <span><b>Dagens pass</b><small>Efter ditt behov</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIKT -->
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Mat efter din plan</li>
+        <li>Träning efter ditt behov</li>
+        <li>Jobba som tränare</li>
+        <li>Allt under ett tak</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KONCEPTET -->
+  <section id="konceptet">
+    <div class="wrap">
+      <div class="concept-head reveal">
+        <div>
+          <p class="eyebrow">Konceptet</p>
+          <h2>Inte ett café. Inte ett gym. Båda – och lite till.</h2>
+        </div>
+        <p class="lead">Kost och träning hänger ihop, men oftast får du lösa dem på olika ställen. Hos TXW sitter de ihop från början. Du får en plan för både tallriken och träningen – och ett ställe där planen faktiskt går att följa.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <span class="num">01</span>
+          <svg width="56" height="56" aria-hidden="true"><use href="#steak-o"/></svg>
+          <h3>Mat efter din kropp</h3>
+          <p>Du får en kostplan utformad efter ditt behov och ditt mål. På caféet äter du enligt den – med rejält protein och bra råvaror.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="num">02</span>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#E4ECDD"/><path d="M16 21v14M40 21v14M11 25v6M45 25v6M16 28h24" stroke="#2E5B3E" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <h3>Träning efter ditt mål</h3>
+          <p>Träningen läggs upp efter dig – din nivå, din kropp, ditt mål. Personliga tränare guidar dig hela vägen.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="num">03</span>
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#EFE5D8"/><path d="M28 16v24M20 24l8-8 8 8M18 40h20" stroke="#6B4A32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Träna – och tjäna pengar</h3>
+          <p>Vill du hellre träna andra? Bli personlig tränare hos TXW. Du får bra träning, extra inkomst och ett bra jobb.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TVÅ VÄGAR -->
+  <section class="paths" id="medlem">
+    <div class="wrap">
+      <div class="paths-head reveal">
+        <p class="eyebrow">Två vägar in</p>
+        <h2>Vem är du hos TXW?</h2>
+        <p class="lead">Kom hit för att ta hand om dig själv – eller för att hjälpa andra göra det. Båda vägarna börjar på samma ställe.</p>
+      </div>
+      <div class="path-grid">
+        <article class="path path-member reveal">
+          <span class="tag">MEDLEM</span>
+          <h3>Du vill äta bättre och träna smartare.</h3>
+          <p>Som medlem får du en plan som är gjord för dig – inte för någon annan.</p>
+          <ul>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4ECDD" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Skräddarsydd kostplan efter ditt behov</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4ECDD" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Ät enligt din plan direkt på caféet</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4ECDD" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Träning anpassad efter din nivå och ditt mål</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E4ECDD" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Personliga tränare som följer dig</li>
+          </ul>
+          <a href="#anmal" class="btn btn-light" data-path="member">Bli medlem <span class="arrow">→</span></a>
+          <svg class="deco" aria-hidden="true"><use href="#steak-o"/></svg>
+        </article>
+        <article class="path path-trainer reveal">
+          <span class="tag">PERSONLIG TRÄNARE</span>
+          <h3>Du vill träna andra – och tjäna pengar på det.</h3>
+          <p>Hos TXW blir träning ett jobb. Ju mer du är med, desto mer får du ut.</p>
+          <ul>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE5D8" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Extra inkomst – betalt för att träna</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE5D8" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Coachning direkt av grundaren</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE5D8" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>Bra träning för dig själv på köpet</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFE5D8" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>En arbetsplats med hälsa i fokus</li>
+          </ul>
+          <a href="#tranare" class="btn btn-light">Läs mer om att bli tränare <span class="arrow">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÅ FUNKAR DET -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Så funkar det för medlemmar</p>
+        <h2>Från första besöket till ny vardag.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal"><h3>Kartläggning</h3><p>Vi går igenom din kropp, dina vanor och vad du vill uppnå.</p></div>
+        <div class="step reveal"><h3>Din plan</h3><p>Du får en kostplan och ett träningsupplägg gjort för just dig.</p></div>
+        <div class="step reveal"><h3>Ät och träna</h3><p>Ät enligt planen på caféet och träna med en personlig tränare.</p></div>
+        <div class="step reveal"><h3>Följ upp</h3><p>Vi följer dina resultat och justerar planen när du utvecklas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATEN -->
+  <section class="food" id="maten">
+    <div class="wrap food-grid">
+      <div class="emblem-wrap reveal" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2A4A35"/><use href="#steak-o" x="6" y="6" width="52" height="52"/></svg>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Maten</p>
+        <h2>Riktig mat. Rejält protein. Efter din plan.</h2>
+        <p class="lead">Caféet är hjärtat i TXW. Här beställer du mat som passar din kostplan – inte tvärtom. Det ska vara lätt att äta rätt, varje dag.</p>
+        <div class="food-facts">
+          <div class="fact"><h3>Protein i centrum</h3><p>Måltider byggda för att ge kroppen det den behöver efter träning.</p></div>
+          <div class="fact"><h3>Följer din plan</h3><p>Du vet vad du äter och varför – utan att räkna själv.</p></div>
+          <div class="fact"><h3>Bra råvaror</h3><p>Enkel, ärlig mat med fokus på kvalitet.</p></div>
+          <div class="fact"><h3>Välkomnande miljö</h3><p>Lugnt, rent och jordnära – ett ställe du vill komma tillbaka till.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLI TRÄNARE -->
+  <section class="trainer" id="tranare">
+    <div class="wrap trainer-grid">
+      <div class="reveal">
+        <p class="eyebrow" style="color:var(--brown-700)">Bli personlig tränare</p>
+        <h2>Ju mer du tränar, desto mer tjänar du.</h2>
+        <p class="lead">Hos TXW är träning inte bara något du betalar för – det kan vara något du får betalt för. Som personlig tränare hjälper du våra medlemmar att nå sina mål, och håller dig själv i form på köpet.</p>
+        <a href="#anmal" class="btn btn-brown" data-path="trainer">Ansök som tränare <span class="arrow">→</span></a>
+      </div>
+      <div class="formula reveal">
+        <div class="formula-row" aria-label="Bra träning plus extra pengar plus bra jobb är lika med TXW">
+          <span class="pill p-green">Bra träning</span><span class="op">+</span>
+          <span class="pill p-brown">Extra pengar</span><span class="op">+</span>
+          <span class="pill p-green">Bra jobb</span><span class="op">=</span>
+          <span class="pill p-dark">TXW</span>
+        </div>
+        <hr>
+        <ul class="benefits">
+          <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4A32" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><b>Coachad av grundaren</b><span>Du lär dig TXW:s sätt att träna och bemöta medlemmar – direkt från den som skapat konceptet.</span></div></li>
+          <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4A32" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><div><b>Extra inkomst</b><span>Du får betalt för tiden du lägger. Mer tid ger mer pengar.</span></div></li>
+          <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4A32" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/><path d="M12 8v4l3 2"/></svg></span><div><b>Hälsa som arbetsmiljö</b><span>Du jobbar där folk tränar och äter bra – det smittar av sig.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUNDAREN -->
+  <section class="founder">
+    <div class="wrap founder-card reveal">
+      <div class="avatar" aria-hidden="true">K</div>
+      <div>
+        <p class="eyebrow">Grundaren</p>
+        <blockquote>”Jag vill att alla ska bli hälsosamma – de som tränar här och de som jobbar här.”</blockquote>
+        <p>Konstantin har byggt TXW och coachar själv alla tränare. Han lär ut hur man tränar, hur man pratar med medlemmar och hur man får varje besök att kännas välkomnande.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANMÄLAN -->
+  <section class="join" id="anmal">
+    <div class="wrap join-grid">
+      <div class="reveal">
+        <p class="eyebrow">Kom igång</p>
+        <h2>Ta första steget.</h2>
+        <p class="lead">Fyll i formuläret så hör vi av oss. Välj om du vill bli medlem eller söka som personlig tränare.</p>
+        <ul class="contact-list">
+          <li>Adress: <em>kommer snart</em></li>
+          <li>E-post: <em>kommer snart</em></li>
+          <li>Telefon: <em>kommer snart</em></li>
+        </ul>
+      </div>
+
+      <form class="reveal" id="join-form" novalidate>
+        <div class="form-body">
+          <div class="toggle" role="radiogroup" aria-label="Jag vill">
+            <input type="radio" name="typ" id="t-member" value="medlem" checked>
+            <label for="t-member">Bli medlem</label>
+            <input type="radio" name="typ" id="t-trainer" value="tranare">
+            <label for="t-trainer">Bli tränare</label>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-name">Namn</label><input id="f-name" name="namn" autocomplete="name" required></div>
+            <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="telefon" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="f-email">E-post</label><input id="f-email" name="epost" type="email" autocomplete="email" required></div>
+          <div class="field only-member"><label for="f-goal">Vad vill du uppnå?</label>
+            <select id="f-goal" name="mal">
+              <option>Gå ner i vikt</option>
+              <option>Bygga muskler</option>
+              <option>Äta bättre i vardagen</option>
+              <option>Bättre form och ork</option>
+              <option>Annat</option>
+            </select>
+          </div>
+          <div class="field only-trainer"><label for="f-exp">Din träningsbakgrund</label>
+            <select id="f-exp" name="erfarenhet">
+              <option>Tränar själv regelbundet</option>
+              <option>Har erfarenhet som tränare/instruktör</option>
+              <option>Utbildad personlig tränare</option>
+              <option>Annat</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-msg">Något mer vi bör veta? <span style="font-weight:400;color:var(--muted)">(valfritt)</span></label><textarea id="f-msg" name="meddelande" rows="3"></textarea></div>
+          <button type="submit" class="btn btn-green" id="submit-btn">Skicka intresseanmälan <span class="arrow">→</span></button>
+          <p class="form-note">Vi använder bara dina uppgifter för att kontakta dig.</p>
+        </div>
+        <div class="thanks" role="status" aria-live="polite">
+          <svg width="72" height="72" style="margin:0 auto" aria-hidden="true"><use href="#steak-o"/></svg>
+          <h3>Tack! Vi hör av oss.</h3>
+          <p style="color:var(--muted)">Din intresseanmälan är mottagen.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="wordmark" aria-label="TXW Group">
+          <span class="txw">TXW</span>
+          <span class="group">GR<svg class="o" aria-hidden="true"><use href="#steak-o"/></svg>UP</span>
+        </a>
+        <p style="margin-top:12px;max-width:34ch">Café, kost och träning – efter dig.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#konceptet">Konceptet</a></li>
+        <li><a href="#medlem">Medlem</a></li>
+        <li><a href="#maten">Maten</a></li>
+        <li><a href="#tranare">Bli tränare</a></li>
+        <li><a href="#anmal">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> TXW Group</div>
+  </div>
+</footer>
+
+<script>
+  // Mobilmeny
+  const menuBtn = document.querySelector('.menu-btn');
+  const links = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+  }));
+
+  // Formulär: växla medlem/tränare
+  const form = document.getElementById('join-form');
+  const btn = document.getElementById('submit-btn');
+  function setPath(p){
+    const trainer = p === 'trainer';
+    document.getElementById(trainer ? 't-trainer' : 't-member').checked = true;
+    form.classList.toggle('is-trainer', trainer);
+    btn.className = 'btn ' + (trainer ? 'btn-brown' : 'btn-green');
+    btn.firstChild.textContent = trainer ? 'Skicka ansökan ' : 'Skicka intresseanmälan ';
+  }
+  form.querySelectorAll('input[name="typ"]').forEach(r =>
+    r.addEventListener('change', () => setPath(r.value === 'tranare' ? 'trainer' : 'member')));
+  document.querySelectorAll('[data-path]').forEach(a =>
+    a.addEventListener('click', () => setPath(a.dataset.path)));
+
+  // Skicka – TODO: koppla till e-post/CRM när kunden bestämt mottagare
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.classList.add('sent');
+  });
+
+  // Scroll-animation
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

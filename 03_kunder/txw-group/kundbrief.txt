@@ -1,0 +1,46 @@
+KUNDBRIEF
+---------
+Företag:     TXW Group
+Kontakt:     Konstantin, grundare och ägare (stavning bekräftas)
+Datum:       2026-12-06
+Källa:       Muntligt möte (transkription)
+
+
+KONCEPTET
+---------
+TXW kombinerar café, kost och träning i fysiska lokaler (brick and mortar).
+
+1. MEDLEM – för den som behöver bättre kost och träning
+   - Får en kostplan skräddarsydd efter sitt eget behov.
+   - Äter enligt sin plan på TXW:s caféer.
+   - Får träning anpassad efter sitt behov.
+
+2. PERSONLIG TRÄNARE – för den som vill träna andra och tjäna pengar
+   - Man kan ansluta sig som personlig tränare.
+   - Konstantin coachar och utbildar tränarna själv.
+   - Budskap från kunden: "bra träning, extra pengar och bra jobb".
+
+Kunden vill att webbplatsen tydligt visar att konceptet är unikt.
+
+
+VISUELL RIKTNING
+----------------
+- Färger: grönt och brunt. Jordnära, lugnt, välkomnande, rent.
+- Symbol för maten: ett "O" med en stek i mitten (visar mat och protein).
+
+
+SKA INTE MED PÅ WEBBPLATSEN
+---------------------------
+- Lönenivåer och ersättningsmodell för personal (internt).
+
+
+ÖPPNA FRÅGOR TILL KUNDEN
+------------------------
+- Exakt stavning av grundarens namn (Konstantin/Konstantine) och om namnet ska synas.
+- Adress/orter för caféerna, öppettider.
+- Pris för medlemskap.
+- Krav för att bli tränare (certifiering, utbildning, ålder).
+- Hur ersättning till tränare ska beskrivas utåt (om alls).
+- Domän, e-post och telefon för kontakt.
+- Vart formuläret ska skicka anmälningar (e-post, CRM).
+- Logotyp: finns en befintlig, eller ska vi ta fram den?
